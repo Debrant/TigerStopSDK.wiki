@@ -1,4 +1,4 @@
-## Rs232 interface overview:
+## RS-232 interface overview:
 
 Most commands are one or two letters followed by an ENTER key.  To read
 the current TS position enter "P<cr>".  The Amp 5.x will return "xx.yyy<cr>".  For 
