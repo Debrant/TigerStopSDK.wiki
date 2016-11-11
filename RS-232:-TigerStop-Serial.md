@@ -33,7 +33,7 @@ Some commands like 'D' have 3 ways to use.
 
 'D'		[System data interface](#d)
 
-'E'		[Comm 1 Estop](#E-stop)
+'E'		[Comm 1 Estop](#e)
 
 'F'		[Special functions](#f)
 
@@ -69,46 +69,14 @@ Some commands like 'D' have 3 ways to use.
 
 '?'		[Help](#?)
 		
-
-'E'		Comm 1 Estop
-		E Stop is redirected to ME for Move E Stop
-
-'F'		Special functions, Serial
-		There are 7 subcomds
-			1 = w Save Factory 
-			2 = w Load Factory
-			3 = w Load Defaults
-			4 = w Load HV Defaults
-			5 = w Controller loader interface
-			6 = w Sleep mode
-			7 = w Wake up
-			Note: you will get unpredictable results for 6 and 7 
-			if the controller is in sleep mode.
- 		
-'G'		Comm 1 Go comd, Serial
-		This comd is redierected to the MG comd
-
-'H'		Comm 1 Home comd, Serial
-		This comd is redierected to the MH comd
+		
+		
 
 'I'		Comm 1 Input comd, Serial
 
-'L'		comm 2 Look comds,Serial
-		There are 4 submcomds
-			p = r position
-			R = r Raw Data
-			S = r State
-			T = r Latched
-			w = r read word from comm controller (ver5.41)
+		
 
-'M'		Move interface, Serial
-		There are 6 subcomds
-			G = w go to postion
-			H = w Home
-			S = w Stop
-			E = w E Stop
-			M = w MinMax
-			D = drive Test
+
 
 'O'		I/O status
 
@@ -118,11 +86,8 @@ Some commands like 'D' have 3 ways to use.
 
 's'		Comm 1 Status + S record loader to controller
 
-'U'		Setlist interface
-		There are 3 subcomds
-			H = w Header to amp to start the SetList DL
-			K = w Keyboard char to amp
-			S = w Set data		
+'U'		
+
 
 'V'		Comm 1 Version
 
@@ -154,13 +119,9 @@ note: r = read only, w = write only and r/w = read and write
 	
 	Serial return:
 		"1, Drive Current,   1.1**cr**"
-
 		"2, High Voltage,  160.0**cr**"
-
 		"3, +15 Volts,      15.0**cr**"
-
 		"4, Amp temp,      25.9c, 78.6f**cr**"
-
 		"5, +24 volt,      24.6**cr**"
 
 	Serial send: "A2**cr**" = (0x41)(0x32)(0x0D)
@@ -175,33 +136,23 @@ note: r = read only, w = write only and r/w = read and write
 #### 'B'	
 ##### Comd & Error Log
 
-	B sent with no number will display the last 20 entries
-		
+	B sent with no number will display the last 20 entries		
         B with an index number will display entries starting
-			  with your index and working back 20 entries.
-	
+	  with your index and working back 20 entries.	
 	B20 will display entries 20-40 with 20 the newest
-			  and 40 the oldest
+	    and 40 the oldest
         (**ex.)**
-
         Serial send:	"B**cr**" = (0x42)(0x0D)
-
 	Serial ret:
 	"Comdt= d,Comd= w,Src = -1,P Gain= 31.000,time= 0d:0h:12m:23s"
-
 	"Comdt= M,Comd= W,Src= -1,Move to= 50.000,time= 0d:0h:10m:13s"
-
 	"ERROR = Move Max Limit, time = 0d:0h:10m:13s**cr**"
-
 	Comdt is the command type, same as the command overview list above
-
 	Comd is the sub command for the given command type ie MG
-
 	Src is the source of the command for the data write
 		* Controller = 18
 		* Serial is -1
 	time is ON time from first power up
-
 	'B' will display the last 20 entries with the newest at top of list.  
 	
 	
@@ -213,64 +164,37 @@ note: r = read only, w = write only and r/w = read and write
         There are 25 subcomds
 			C or C0 = r all subcomds will display on serial
 			Cn = r n entry, n = 0-25
-
         **(ex.)**        
-
-	Serial send:	"C**cr**", "C0**cr**", 'C' = (0x43), '0' = (0x30), **cr** = Enter (0x0D)
-	
+	Serial send:	"C**cr**" = (0x43)(0x0D)	
 	Serial return:
-
 	 1,      UpTime =   6020
-
 	 2,    PowerOns =      1
-
 	 3,     WLMoves =      0
-
 	 4, ManualMoves =      0
-
 	 5, Total Moves =      0
-
 	 6,    SerComds =      9
-
 	 7,    CanComds =      0
-
 	 8, Total Comds =      9
-
 	 9, CNTRuserWrt =      0
-
 	10,  CNTRbuWrts =      0
-
 	11,  SIuserWrts =      0
-
 	12,    SIbuWrts =      0
-
 	13,  SIfactWrts =      0
-
 	14, Total Inchs =      0, ft=0.0, miles=0.000, meters=0.000
 	15, C log Index =      0
-
 	16, E log Index =      0
-
 	19,Amp Temp Avg =    0.0c    32.0f
-
 	20,Amp Temp Max =    0.0c    32.0f
-
 	21,MotorAmp Avg =    0.0,  HP = 0.0
-
 	22,MotorAmp Max =    0.0,  HP = 0.0
-
 	23,Tool Time ms =      0
-
 	24,IJ Hard Errs =      0
-
 	25,IJ Soft Errs =      0
 
 		
-	Serial: "CX**cr**", C = (0x43), X = 1-18 (0x31-0x31 0x38), **cr** = Enter (0x0D)
-	
+	Serial send: "CX**cr**" = (0x43)(0x31 0x38)(0x0D)	
 	Serial ret:
 		"C data**cr**", C = ACK (0x43), data = return data,**cr** = Enter (oxoD)
-
 	Serial Error:
 		"X EC=2 Bad Arg", index outside 0-5 range, X = NAK, EC = error
  		code, Bad Arg = error text
@@ -383,23 +307,34 @@ note: r = read only, w = write only and r/w = read and write
 		"d200
 		   X EC=3 BAD INDEX"
 		
-
-#### 
-##### 'F'	Special functions
+#### 'E'
+##### E Stop is redirected to [ME](#m) for Move E Stop
+####  'F"
+##### 	Special functions
+ 
+        There are 7 subcomds
+			1 = w Save Factory 
+			2 = w Load Factory
+			3 = w Load Defaults
+			4 = w Load HV Defaults
+			5 = w Controller loader interface
+			6 = w Sleep mode
+			7 = w Wake up
+			Note: you will get unpredictable results for 6 and 7 
+			if the controller is in sleep mode.
 
 	Serial: "FX**cr**", F = (0x46), X = 1-4 (0x31-0x34), **cr** = Enter (0x0D)
-
 	Serial Ret:
 		"A**cr**", A = ACK, **cr** = Enter (oxoD)
-
 	Serial Error:
 		"X EC= N TEXT",X = NAK, N = Error Code, TEXT = EC Text
-
-#### 'G'	Comm 1 Go comd
+#### 'G'	
+##### The Go command
+               This command is redirected to the [MG](#m) command.
 
 Note 1:
 		The MG command also supports Velocity, ramps for one movement.  To 
-		use the full comd enter
+		use the full command enter
 
 Serial:
 		"MG 123.456 23.000 50.000 45.000**cr**"
@@ -411,9 +346,18 @@ Serial:
 		45.000	= decel for this movement
 		**cr** = Enter
 
+#### 'H' 
+##### The Home command is redirected to [MH](#m) under moves.
+#### 'L'
+#####   	Look comds
 
-#### 
-##### 'L'	comm 2 Look comds
+                There are 4 submcomds
+			p = r position
+			R = r Raw Data
+			S = r State
+			T = r Latched
+			w = r read word from comm controller (ver5.41)
+
 		The LR comd has been updated in 5.41 to now do 8 bits of data 
 		read.  This command now has the same functionality as the LR 
 		from 4.72.  The bottom 4 bits are read from the amp port and 
@@ -430,6 +374,14 @@ Serial:
 
 ### 'M'
 ####	Move interface
+
+		There are 6 sub-commands
+			MG =  go to position
+			MH = Home
+			MS =  Stop
+			ME = E Stop
+			MM =  Min-Max 
+			MD = drive Test
 
 	Serial: "MG123.456**cr**", M = 0x4D, G = 0x47, 123.456 = position, 
 		**cr** = Enter (0x0D)
@@ -470,8 +422,16 @@ Serial:
 #### 's'
 #####	Status + S record loader to controller
 
+#### 'U"
+##### Setlist interface
+
+		There are 3 subcomds
+			H = w Header to amp to start the SetList DL
+			K = w Keyboard char to amp
+			S = w Set data		
+
 #### 'V'
-#####	 Version
+#####	 Version 
 
 #### 'W'
 ##### 	Write comds
@@ -535,8 +495,8 @@ Serial:
 				11(800)	7 on I/O 2	
 
 
-#### 
-##### 'Z'	RTOS status
+#### 'Z'	
+##### RTOS status
 
 	Serial:	"Z**cr**", Z = 0x5A,**cr** = Enter (ox0D)
 
