@@ -25,55 +25,33 @@ Some commands like 'D' have 3 ways to use.
 
 #### Command Overview:
 
-'A'		[Analog interface](#a)
-
-'B'		[Comd & Error Log](#b)
-
-'C'		[Counter interface](#c)
-
-'D'		[System data interface](#d)
-
-'E'		[Comm 1 Estop](#e)
-
-'F'		[Special functions](#f)
-
-'G'		[Comm 1 Go comd](#g)
-
-'H'		[Comm 1 Home comd](#h)
-
-'I'		[Comm 1 Input comd](#i)
-
-'L'		[comm 2 Look comds](#l)
-
-'M'		[Move interface](#m)
-
-'O'		[I/O status](#o)
-
-'P'		[Comm 1 position comd](#p)
-
-'R'		[Comm 1 Read comd](#r)
-
-'s'		[Comm 1 Status + S record loader to controller](#s)
-
-'U'		[Setlist interface](#u)
-
-'V'		[Comm 1 Version](#v)
-
-'W'		[Comm 2 write comds](#w)
-
-'X'		[jump to loader](#x)
-
-'Z'		[RTOS status](#z)
-
-'0'		[Display 3phase motor drive data](#0)
-
-'?'		[Help](#?)
+        'A'		[Analog interface](#a)
+        'B'		[Comd & Error Log](#b)
+        'C'		[Counter interface](#c)
+        'D'		[System data interface](#d)
+        'E'		[Comm 1 Estop](#e)
+        'F'		[Special functions](#f)
+        'G'		[Comm 1 Go comd](#g)
+        'H'		[Comm 1 Home comd](#h)
+        'I'		[Comm 1 Input comd](#i)
+        'L'		[comm 2 Look comds](#l)
+        'M'		[Move interface](#m)
+        'O'		[I/O status](#o)
+        'P'		[Comm 1 position comd](#p)
+        'R'		[Comm 1 Read comd](#r)
+        'S'		[Comm 1 Status + S record loader to controller](#s)
+        'U'		[Setlist interface](#u)
+        'V'		[Comm 1 Version](#v)
+        'W'		[Comm 2 write comds](#w)
+        'X'		[jump to loader](#x)
+        'Z'		[RTOS status](#z)
+        '0'		[Display 3phase motor drive data](#0)
+        '?'		[Help](#?)
 		
 		
-		
+	
 
-'I'		Comm 1 Input comd, Serial
-
+  
 		
 
 
@@ -134,7 +112,7 @@ note: r = read only, w = write only and r/w = read and write
 		code, Bad Arg = error text
 
 #### 'B'	
-##### Comd & Error Log
+##### Command & Error Log
 
 	B sent with no number will display the last 20 entries		
         B with an index number will display entries starting
@@ -312,7 +290,7 @@ note: r = read only, w = write only and r/w = read and write
 ####  'F"
 ##### 	Special functions
  
-        There are 7 subcomds
+        There are 7 sub-commands
 			1 = w Save Factory 
 			2 = w Load Factory
 			3 = w Load Defaults
@@ -349,18 +327,17 @@ Serial:
 #### 'H' 
 ##### The Home command is redirected to [MH](#m) under moves.
 #### 'L'
-#####   	Look comds
+#####   	Look commands
 
-                There are 4 submcomds
+                There are 4 sub-commands
 			p = r position
 			R = r Raw Data
 			S = r State
 			T = r Latched
 			w = r read word from comm controller (ver5.41)
 
-		The LR comd has been updated in 5.41 to now do 8 bits of data 
-		read.  This command now has the same functionality as the LR 
-		from 4.72.  The bottom 4 bits are read from the amp port and 
+		The LR command will read 8 bits of data. 
+                The bottom 4 bits are read from the amp port and 
 		the top 6 bits come from IO1 on the first comm panel. Plus
 		one new command has been added, "LW" for look word
 
@@ -409,7 +386,7 @@ Serial:
 
 
 #### 'O'
-#####	I/O status, Serial only
+#####	I/O status
 
 	Serial:	"O**cr**", O = 0x4F,**cr** = Enter (ox0D)
 		
@@ -417,7 +394,7 @@ Serial:
 	"SE=OFF,DM=ON,TA=OFF,L1=ON,L2=ON,FS=OFF,FST=OFF,SC=ON,OSM=0,SM=65**cr**"
 
 #### 'P'
-#####	Position comd
+#####	Position 
 
 #### 's'
 #####	Status + S record loader to controller
@@ -434,7 +411,7 @@ Serial:
 #####	 Version 
 
 #### 'W'
-##### 	Write comds
+##### 	Write comdmands
 	Serial: serial commands only
 		"WB 3**cr**"	will write a 3 to the bottom 2 bits on the amp and 
 				set the top 2 bits to 0 along with the 6 bits on 
@@ -498,9 +475,9 @@ Serial:
 #### 'Z'	
 ##### RTOS status
 
-	Serial:	"Z**cr**", Z = 0x5A,**cr** = Enter (ox0D)
+	Serial send:	"Z**cr**", Z = 0x5A,**cr** = Enter (ox0D)
 
-	Serial Ret:
+	Serial Return:
 		UpTime = 0d:0h:4m:47s LFS = 5400 MemSegs = 2/4
 		Task Name     Pri  Stack f/u
 		SI Mutex Pri   3      0/   0
