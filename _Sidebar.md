@@ -1,5 +1,5 @@
 ### [Home](https://github.com/Debrant/TigerStopSDK/wiki)
 
-### [RS-232](https://github.com/Debrant/TigerStopSDK/wiki/RS-232:-TigerStop-Seria)
+### [RS-232](https://github.com/Debrant/TigerStopSDK/wiki/RS-232:-TigerStop-Serial)
 
-####        [Command Overview](https://github.com/Debrant/TigerStopSDK/wiki/Command-Overview)
+### [Scaling TigerStops](https://github.com/Debrant/TigerStopSDK/wiki/Scale)
