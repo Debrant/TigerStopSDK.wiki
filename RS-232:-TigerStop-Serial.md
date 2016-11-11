@@ -2,7 +2,7 @@
 
 ###	            Serial RS-232 Command interface **TigerStop**Amp version 5.60 6/30/2016
 
-There are both 1 letter and 2 letter commands.  All commands are listed as ASCII characters ([click here for ASCII tabel](http://www.asciitable.com/) ), and for the purposes of this wiki the carriage return command (0xD) will be listed in bold as **cr**
+There are both 1 letter and 2 letter commands.  All commands are listed as ASCII characters ([click here for ASCII tabel](http://www.asciitable.com/) ), and for the purposes of this wiki the carriage return command (0xD) will be listed in bold as **cr**, this is identical to pressing enter from a terminal emulating serial.
 
 ### Rs232 interface overview:
 
@@ -10,6 +10,7 @@ Most commands are one or two letters followed by an ENTER key.  To read
 the current TS position enter "P**cr**".  The Amp 5.x will return "xx.yyy**cr**".  For 
 a two letter command you can enter as "MT**cr**" or "M  T**cr**".  Amp 5.x returns an 
 X for neg ACK (nack) or an A for ACK. 
+
 
 ### RS232 interface command format:
 
@@ -67,37 +68,7 @@ Some commands like 'D' have 3 ways to use.
 '0'		[Display 3phase motor drive data](#0)
 
 '?'		[Help](#?)
-
-
-
-Command Details:
-	note: r = read only, w = write only and r/w = read and write
-	
-'A'		Analog interface, Serial.
-		There are 6 analog subcomds
-			0 = r all 5 channels
-			1 = r Drive current
-			2 = r High Voltage
-			3 = r +15 volts
-			4 = r Amp temp in C
-			5 = r +24 volts
-
-'B'		Comd & Error Log, Serial only.
-			B with no number will display the last 20 entries
-			B with an index number will display entries starting
-			  with your index and working back 20 entries.
-			B20 will display entries 20-40 with 20 the newest
-			  and 40 the oldest
-
-'C'		Counter interface Serial.
-		There are 25 subcomds
-			C or C0 = r all subcomds will display on serial
-			Cn = r n entry, n = 0-25
-
-'D'		System data interface, Serial.
-		There are 102 system data subcomds
-			D or D0 wil display most 102 entries, serial only
-			Dn = r/w n entry, n = 0-102
+		
 
 'E'		Comm 1 Estop
 		E Stop is redirected to ME for Move E Stop
@@ -164,19 +135,35 @@ Command Details:
 
 
 ### Explanations And Examples:
-
+note: r = read only, w = write only and r/w = read and write
+	
+ 
+		
 #### 'A'	
 ##### Analog interface
-	Serial:	"A**cr**", "A0**cr**", 'A' = (0x41), '0' = (0x30), **cr** = Enter (0x0D)
+        There are 6 analog sub-commands
+			0 = r all 5 channels
+			1 = r Drive current
+			2 = r High Voltage
+			3 = r +15 volts
+			4 = r Amp temp in C
+			5 = r +24 volts
+	**(ex.)** 
+
+               Serial send:"A**cr**"= (0x41)(0x0D)
 	
-	Serial ret:
+	Serial return:
 		"1, Drive Current,   1.1**cr**"
+
 		"2, High Voltage,  160.0**cr**"
+
 		"3, +15 Volts,      15.0**cr**"
+
 		"4, Amp temp,      25.9c, 78.6f**cr**"
+
 		"5, +24 volt,      24.6**cr**"
 
-	Serial: "AX**cr**", A = (0x41), X = 1-5 (0x31-0x35), **cr** = Enter (0x0D)
+	Serial send: "A2**cr**" = (0x41)(0x32)(0x0D)
 	
 	Serial ret:
 		"A data**cr**", A = ACK (0x41), data = return data,**cr** = Enter (oxoD)
@@ -186,57 +173,96 @@ Command Details:
 		code, Bad Arg = error text
 
 #### 'B'	
-##### Comd & Error Log, Serial only
+##### Comd & Error Log
 
-	Serial:	"B**cr**", 'B' = 0x42, **cr** = Enter 0x0D
+	B sent with no number will display the last 20 entries
+		
+        B with an index number will display entries starting
+			  with your index and working back 20 entries.
+	
+	B20 will display entries 20-40 with 20 the newest
+			  and 40 the oldest
+        (**ex.)**
+
+        Serial send:	"B**cr**" = (0x42)(0x0D)
 
 	Serial ret:
 	"Comdt= d,Comd= w,Src = -1,P Gain= 31.000,time= 0d:0h:12m:23s"
+
 	"Comdt= M,Comd= W,Src= -1,Move to= 50.000,time= 0d:0h:10m:13s"
+
 	"ERROR = Move Max Limit, time = 0d:0h:10m:13s**cr**"
 
 	Comdt is the command type, same as the command overview list above
+
 	Comd is the sub command for the given command type ie MG
+
 	Src is the source of the command for the data write
-		Controller = 18
-		Serial is -1
+		* Controller = 18
+		* Serial is -1
 	time is ON time from first power up
 
 	'B' will display the last 20 entries with the newest at top of list.  
 	
-	Serial: "B20**cr**", B = 0x42, 20 first entry to display 0x32 0x30, **cr**
 	
-	Will display the same as above up to 20 lines but starting with entry 20.
-	To display 20-40 use B20**cr**, to display 40-60 use B40**cr**.
 	
 
 #### 'C'	
 ##### Counter interface
-	Serial:	"C**cr**", "C0**cr**", 'C' = (0x43), '0' = (0x30), **cr** = Enter (0x0D)
+
+        There are 25 subcomds
+			C or C0 = r all subcomds will display on serial
+			Cn = r n entry, n = 0-25
+
+        **(ex.)**        
+
+	Serial send:	"C**cr**", "C0**cr**", 'C' = (0x43), '0' = (0x30), **cr** = Enter (0x0D)
 	
-	Serial ret:
+	Serial return:
+
 	 1,      UpTime =   6020
+
 	 2,    PowerOns =      1
+
 	 3,     WLMoves =      0
+
 	 4, ManualMoves =      0
+
 	 5, Total Moves =      0
+
 	 6,    SerComds =      9
+
 	 7,    CanComds =      0
+
 	 8, Total Comds =      9
+
 	 9, CNTRuserWrt =      0
+
 	10,  CNTRbuWrts =      0
+
 	11,  SIuserWrts =      0
+
 	12,    SIbuWrts =      0
+
 	13,  SIfactWrts =      0
+
 	14, Total Inchs =      0, ft=0.0, miles=0.000, meters=0.000
 	15, C log Index =      0
+
 	16, E log Index =      0
+
 	19,Amp Temp Avg =    0.0c    32.0f
+
 	20,Amp Temp Max =    0.0c    32.0f
+
 	21,MotorAmp Avg =    0.0,  HP = 0.0
+
 	22,MotorAmp Max =    0.0,  HP = 0.0
+
 	23,Tool Time ms =      0
+
 	24,IJ Hard Errs =      0
+
 	25,IJ Soft Errs =      0
 
 		
@@ -278,30 +304,38 @@ Command Details:
 
 ##### 'D'
 
-	'D' will return all SystemInfo data but Timers and Controller only data
-	Serial:	"D**cr**", "D0**cr**", 'D' = (0x44), '0' = (0x30), **cr** = Enter (0x0D)
+        There are 124 system data subcomds
+			D or D0 wil display most 102 entries, serial only
+			Dn = r/w n entry, n = 0-123
 
-	Serial ret:
-	 1-P Gain  =2.0     2-I Gain  =0.50    3-D Gain  =20.0    4-Vel In  =25.0
-	 5-Vel Out =25.0    6-Acc In  =75.0    7-Acc Out =75.0    8-Dec In  =75.0
-	 9-Dec Out =75.0   10-Lim Max =78.0   11-Lim Min =6.0    12-Calib   =78.0
-	13-Scale   =2.3620 14-Dither  =850    15-Debug   =0      16-Clamp 1 =5.0
-	17-Clamp 2 =-5.0   18-Position=0      19-PrtType =0      20-PrtBaud =9600
-	21-CommBaud=57600  22-JetOffse=0      23-Kerf    =0.125  24-Head Cut=2.0
-	25-Tail Cut=2.0    26-Outfeed =0      27-Backoff =0      28-Retract =0
-	29-Ret Offs=0      30-Feed Haz=0      31-Load Off=0      32-Max SPL =178.0
-	33-opti Sco=2.0    34-opti Tim=2.0    35-opti Pen=1.0    36-Move Del=0
-	37-Lash    =0.030  38-SM Table=0      40-Motor Ty=0      41-ME Zero =1
-	42-language=0      43-conSleep=0      44-MM ratio=0      45-contrast=100
-	46-prt Name=0      47-prt Cuts=0      48-prtBarco=0      49-IOReadMa=0
-	50-IOWritMa=0      51-presetty=0      52-wastefir=0      53-conPW  =  ******
-	64-AutoTest=0      77-S cpi   =5.50   78-L cpi   =2.825  79-Pnt Dly =-0.20
-	80-TH LV M =600    81-TH LV B =15000  82-Can Dly =3.0    88-SC Rel  =20.0
-	89-TH HV M =300    90-TH HV B =8000   91-StallMEP=1.0    92-StallMES=1.0
-	93-Run MEP =1.0    94-Run MES =0.20   95-BrkVel  =32.0   96-BrkGain%=30.0
-	97-SetPntSy=1.0    98-FindMax =0      99-FindVel =10.0   100-FindErr=300.0
-	103-IR Type=1.0    105-Pd Gain=0.50   106-Id Gain=0      107-Pq Gain=0.50
-	108-Iq Gain=0
+	'D' will return all SystemInfo data but Timers and Controller only data
+	Serial:	"D**cr**" = (0x44)(0x0D)
+
+	Serial return:
+          1-P Gain  =2.0      2-I Gain  =0.50     3-D Gain  =20.0     4-Vel In  =25.0
+          5-Vel Out =25.0     6-Acc In  =75.0     7-Acc Out =75.0     8-Dec In  =75.0
+          9-Dec Out =75.0    10-Lim Max =78.0    11-Lim Min =6.0     12-IOP Baud=9600
+          13-Scale   =2.36205 14-Dither  =50      15-Debug   =0       16-Clamp 1 =5.0
+          17-Clamp 2 =-5.0    18-Position=78.0    19-PrtType =7       20-PrtBaud =9600
+          21-CommBaud=19200   22-JetOffse=3.0     23-Kerf    =0.125   24-Head Cut=2.0
+          25-Tail Cut=2.0     26-Outfeed =0       27-Backoff =0       28-Retract =2.0
+          29-Ret Offs=0       30-Feed Haz=0       31-Load Off=0       32-Max SPL =178.0
+          33-opti Sco=2.0     34-opti Tim=2.0     35-opti Pen=1.0     36-Move Del=0
+          37-Lash    =0.030   38-SM Table=0       40-Motor Ty=0       41-ME Zero =1
+          42-language=0       43-conSleep=0       44-MMEnable=0       45-contrast=100
+          46-prt Name=0       47-prt Cuts=0       48-ret type=1       49-IOReadMa=0
+          50-IOWritMa=0       51-presetty=0       52-wastefir=0       53-conPW  =  ******
+          64-ComPanel=2.0     77-S cpi   =5.50    78-L cpi   =2.825   79-Pnt Dly =-0.20
+          80-TH LV M =525     81-TH LV B =12000   82-Can Dly =3.0     88-SC Rel  =0
+          89-TH HV M =275     90-TH HV B =12000   91-StallMEP=1.0     92-StallMES=1.0
+          93-Run MEP =1.0     94-Run MES =0.20    95-RateGain=50.0    96-RateThes=0.50
+          97-SetPntSy=1.0     98-Timer   =0       99-FindVel =0       100-FindErr=300.0
+          103-IR Type=0       105-Mtr CPR=4000    106-Mtr Pol=8       107-Adv Set=0.20
+          108-DrvAccL=7000    109-TM Offs=6.0     110-TM Enab=0       111-Fast Ca=1
+          112-Fast Un=0       113-QFilter=14.0    114-DFilter=10.0    115-EFilter=2.0
+          116-Brk TYP=0       117-PF_Up_P=24.0    118-Rev Jog=0       119-VJ Font=0
+          120-Crayon =0       121-UV_IR_O=1.950   122-PF_Offs=29.250  123-D Margi=0
+	
 
 	--->>>> NOTE NEVER change the valuses for 105-108 <<<<---
 
