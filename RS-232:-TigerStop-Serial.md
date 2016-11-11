@@ -1,68 +1,73 @@
-###					Comm Spec 4.0
+##					Comm Spec 4.0
 
-####	            Serial RS-232 Command interface **TigerStop**Amp version 5.60 6/30/2016
+###	            Serial RS-232 Command interface **TigerStop**Amp version 5.60 6/30/2016
 
 There are both 1 letter and 2 letter commands.  All commands are listed as ASCII characters ([click here for ASCII tabel](http://www.asciitable.com/) ), and for the purposes of this wiki the carriage return command (0xD) will be listed in bold as **cr**
+
+### Rs232 interface overview:
+
+Most commands are one or two letters followed by an ENTER key.  To read
+the current TS position enter "P**cr**".  The Amp 5.x will return "xx.yyy**cr**".  For 
+a two letter command you can enter as "MT**cr**" or "M  T**cr**".  Amp 5.x returns an 
+X for neg ACK (nack) or an A for ACK. 
+
+### RS232 interface command format:
+
+Some commands like 'D' have 3 ways to use.  
+"D**cr**"		display all system data at one time.
+
+"D1**cr**"		display system data item '1'
+
+"D1 1.123**cr**"	enter 1.123 to system data item 1
+
 
 
 #### Command Overview:
 
-'A'		[Analog interface]
+'A'		[Analog interface](#a)
 
-'B'		[Comd & Error Log]
+'B'		[Comd & Error Log](#b)
 
-'C'		[Counter interface]
+'C'		[Counter interface](#c)
 
-'D'		[System data interface]
+'D'		[System data interface](#d)
 
 'E'		[Comm 1 Estop](#E-stop)
 
-'F'		[Special functions]
+'F'		[Special functions](#f)
 
-'G'		[Comm 1 Go comd]
+'G'		[Comm 1 Go comd](#g)
 
-'H'		[Comm 1 Home comd]
+'H'		[Comm 1 Home comd](#h)
 
-'I'		[Comm 1 Input comd]
+'I'		[Comm 1 Input comd](#i)
 
-'L'		[comm 2 Look comds]
+'L'		[comm 2 Look comds](#l)
 
-'M'		[Move interface]
+'M'		[Move interface](#m)
 
-'O'		[I/O status]
+'O'		[I/O status](#o)
 
-'P'		[Comm 1 position comd]
+'P'		[Comm 1 position comd](#p)
 
-'R'		[Comm 1 Read comd]
+'R'		[Comm 1 Read comd](#r)
 
-'s'		[Comm 1 Status + S record loader to controller]
+'s'		[Comm 1 Status + S record loader to controller](#s)
 
-'U'		[Setlist interface]
+'U'		[Setlist interface](#u)
 
-'V'		[Comm 1 Version]
+'V'		[Comm 1 Version](#v)
 
-'W'		[Comm 2 write comds]
+'W'		[Comm 2 write comds](#w)
 
-'X'		[jump to loader]
+'X'		[jump to loader](#x)
 
-'Z'		[RTOS status]
+'Z'		[RTOS status](#z)
 
-'0'		[Display 3phase motor drive data]
+'0'		[Display 3phase motor drive data](#0)
 
-'?'		[Help]
+'?'		[Help](#?)
 
-Rs232 interface overview:
-
-	Most commands are one or two letters followed by an ENTER key.  To read
-the current TS position enter "P**cr**".  The Amp 5.x will return "xx.yyy**cr**".  For 
-a two letter command you can enter as "MT**cr**" or "M  T**cr**".  Amp 5.x returns an 
-X for neg ACK (nack) or an A for ACK. Some commands like 'D' have 3 ways to use.  
-
-RS232 interface command format:
-
-"D**cr**"		display all system data at one time.
-"D1**cr**"		display system data item '1'
-"D1 1.123**cr**"	enter 1.123 to system data item 1
 
 
 Command Details:
@@ -160,7 +165,8 @@ Command Details:
 
 ### Explanations And Examples:
 
-#### 'A'	Analog interface
+#### 'A'	
+##### Analog interface
 	Serial:	"A**cr**", "A0**cr**", 'A' = (0x41), '0' = (0x30), **cr** = Enter (0x0D)
 	
 	Serial ret:
@@ -179,7 +185,8 @@ Command Details:
 		"X EC=2 Bad Arg", index outside 0-5 range, X = NAK, EC = error
 		code, Bad Arg = error text
 
-#### 'B'	Comd & Error Log, Serial only
+#### 'B'	
+##### Comd & Error Log, Serial only
 
 	Serial:	"B**cr**", 'B' = 0x42, **cr** = Enter 0x0D
 
@@ -203,7 +210,8 @@ Command Details:
 	To display 20-40 use B20**cr**, to display 40-60 use B40**cr**.
 	
 
-#### 'C'	Counter interface
+#### 'C'	
+##### Counter interface
 	Serial:	"C**cr**", "C0**cr**", 'C' = (0x43), '0' = (0x30), **cr** = Enter (0x0D)
 	
 	Serial ret:
@@ -242,7 +250,8 @@ Command Details:
  		code, Bad Arg = error text
 
 
-###  'D'	System data interface
+###  'D'	
+#### System data interface
 
 	Serial: "D?**cr**" list of new D commands
 	Serial ret:
@@ -341,7 +350,8 @@ Command Details:
 		   X EC=3 BAD INDEX"
 		
 
-#### 'F'	Special functions
+#### 
+##### 'F'	Special functions
 
 	Serial: "FX**cr**", F = (0x46), X = 1-4 (0x31-0x34), **cr** = Enter (0x0D)
 
@@ -368,7 +378,8 @@ Serial:
 		**cr** = Enter
 
 
-#### 'L'	comm 2 Look comds
+#### 
+##### 'L'	comm 2 Look comds
 		The LR comd has been updated in 5.41 to now do 8 bits of data 
 		read.  This command now has the same functionality as the LR 
 		from 4.72.  The bottom 4 bits are read from the amp port and 
@@ -383,7 +394,8 @@ Serial:
 		"LW1**cr**"	read word from comm panel 1.
 	
 
-#### 'M'	Move interface
+### 'M'
+####	Move interface
 
 	Serial: "MG123.456**cr**", M = 0x4D, G = 0x47, 123.456 = position, 
 		**cr** = Enter (0x0D)
@@ -410,20 +422,25 @@ Serial:
 		"X EC= N TEXT",X = NAK, N = Error Code, TEXT = EC Text
 
 
-#### 'O'	I/O status, Serial only
+#### 'O'
+#####	I/O status, Serial only
 
 	Serial:	"O**cr**", O = 0x4F,**cr** = Enter (ox0D)
 		
 	Serial Ret:
 	"SE=OFF,DM=ON,TA=OFF,L1=ON,L2=ON,FS=OFF,FST=OFF,SC=ON,OSM=0,SM=65**cr**"
 
-#### 'P'	Position comd
+#### 'P'
+#####	Position comd
 
-#### 's'	Status + S record loader to controller
+#### 's'
+#####	Status + S record loader to controller
 
-#### 'V'	 Version
+#### 'V'
+#####	 Version
 
-#### 'W'	Write comds
+#### 'W'
+##### 	Write comds
 	Serial: serial commands only
 		"WB 3**cr**"	will write a 3 to the bottom 2 bits on the amp and 
 				set the top 2 bits to 0 along with the 6 bits on 
@@ -484,7 +501,8 @@ Serial:
 				11(800)	7 on I/O 2	
 
 
-#### 'Z'	RTOS status, Serial only
+#### 
+##### 'Z'	RTOS status
 
 	Serial:	"Z**cr**", Z = 0x5A,**cr** = Enter (ox0D)
 
@@ -508,7 +526,8 @@ Serial:
 	LFS  Largest Free Segment, largest free memory segment from the memory pool.
 	MemSegs X/Y, X = memory segments allocated now, Y = Max number allocated 
 
-#### '0'	Display 3phase motor drive data
+#### '0'	
+##### Display 3phase motor drive data
 
 	Serial: "0**cr**", 0 = 0x30,**cr** = Enter (0x0D)
 
@@ -518,7 +537,8 @@ Serial:
 	dv1 =    0, dv2 =    0, dv3 =    0
 
 
-#### '?'	Help
+#### '?'	
+##### Help
 
 	Serial:	"?**cr**", ? = 0x3F,**cr** = Enter (0x0D)
 
