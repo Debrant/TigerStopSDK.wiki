@@ -23,58 +23,20 @@ Some commands like 'D' have 3 ways to use.
 
 
 
-#### Command Overview:
-
-        'A'		[Analog interface](#a)
-        'B'		[Comd & Error Log](#b)
-        'C'		[Counter interface](#c)
-        'D'		[System data interface](#d)
-        'E'		[Comm 1 Estop](#e)
-        'F'		[Special functions](#f)
-        'G'		[Comm 1 Go comd](#g)
-        'H'		[Comm 1 Home comd](#h)
-        'I'		[Comm 1 Input comd](#i)
-        'L'		[comm 2 Look comds](#l)
-        'M'		[Move interface](#m)
-        'O'		[I/O status](#o)
-        'P'		[Comm 1 position comd](#p)
-        'R'		[Comm 1 Read comd](#r)
-        'S'		[Comm 1 Status + S record loader to controller](#s)
-        'U'		[Setlist interface](#u)
-        'V'		[Comm 1 Version](#v)
-        'W'		[Comm 2 write comds](#w)
-        'X'		[jump to loader](#x)
-        'Z'		[RTOS status](#z)
-        '0'		[Display 3phase motor drive data](#0)
-        '?'		[Help](#?)
-		
-		
-	
-
-  
-		
-
-
-
-'O'		I/O status
-
-'P'		Comm 1 position comd
-
-'R'		Comm1 R comd
-
-'s'		Comm 1 Status + S record loader to controller
-
-'U'		
-
-
-'V'		Comm 1 Version
-
-'W'		Comm 2 write comds 
-			W = w write word to Comm controller (ver5.41)
-
-'Z'		RTOS status
-
-'0'		Display 3phase motor drive data
+### Command Overview:
+|Comd|Name|Comd|Name| 
+|--------|---------|-------|------------|
+|'A'|[Analog interface](#a)|'O'|[I/O status](#o)|
+'B'|[Comd & Error Log](#b)|'P'|[Comm 1 position comd](#p)|
+'C'|[Counter interface](#c)|'R'|[Comm 1 Read comd](#r)|
+'D'|[System data iterface](#d)|'S'|[Comm 1 Status + S record loader to controller](#s)|
+'E'|[Comm 1 Estop](#e)|'U'|[Setlist interface](#u)|
+'F'|[Special functions](#f)|'V'|[Comm 1 Version](#v)|
+'G'|[Comm 1 Go comd](#g)|'W'|[Comm 2 write comds](#w)|
+'H'|[Comm 1 Home comd](#h)|'X'|[jump to loader](#x)|
+'I'|[Comm 1 Input comd](#i)|'Z'|[RTOS status](#z)|
+'L'|[comm 2 Look comds](#l)|'0'|[Display 3phase motor drive data](#0)|
+'M'|[Move interface](#m)|'?'|[Help](#?)|
 
 
 ### Explanations And Examples:
